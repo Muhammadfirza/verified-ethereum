@@ -1,0 +1,66 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "leanVM eqKernel Hadamard product: pointwise product of two equality tables is a weighted kernel, with factored sum and third-point evaluation",
+  "claim": "Over any commutative ring R (in particular E = GF(2^128)), for points p q : List R of equal length, with eqKernel, foldPairs/multilinearEval and eqEval transcribed from the pinned Statement.Verifier.Multilinear (leanEthereum/leanVM@b813e679; eqKernel doubling fold out.map (·*(1+r)) ++ out.map (·*r), foldPairs a*(1+r)+b*r, eqEval zipWith (1+x+z) folded by *), the selected theorem EqKernelHadamard.result proves in one conjunction: (1) the Hadamard (pointwise) product zipWith (·*·) (eqKernel p) (eqKernel q) equals wKernel of the coordinate weight pairs ((1+p i)*(1+q i), p i*q i), where wKernel is the generalized weighted kernel interleaving a- and b-scaled copies (first coordinate = lowest index bit, matching eqKernel, which is wKernel of pairs (1+r, r)); (2) it has 2^p.length entries; (3) its entry sum is the coordinate product of (1+p i)*(1+q i) + p i*q i; (4) its multilinearEval at any third point s of the same length is the coordinate product of the three-point factors (1+p i)*(1+q i)*(1+s i) + p i*q i*s i, i.e. evaluating the pointwise product of two equality tables factors coordinatewise; and (5) in characteristic two (∀ x, x+x=0, as in E): the entry sum collapses to eqEval p q, the square of a table is the table of the coordinatewise squares zipWith (·*·) (eqKernel p) (eqKernel p) = eqKernel (p.map (fun a => a*a)) (Frobenius), and the product with the complemented point's table is the constant table replicate (2^p.length) (∏ a*(1+a)). No division, no length or Boolean hypotheses beyond p.length = q.length (and s.length = p.length in (4)).",
+  "novelty": "Checked 2026-12-13 against the research branch (526 submissions, 487 artifacts): 'Hadamard' occurs in exactly one artifact, an unrelated Falcon lattice bundle, and in no submission; 'finite difference', 'finiteDifference', 'traceMap', 'wKernel', 'genKernel', 'weighted kernel' and 'three-point' occur 0 times. Credited leanvm-eqeval-tensor-factorization factors eqKernel over concatenation (Kronecker product), not pointwise over two points; credited leanvm-eqkernel-marginal-injectivity recovers coordinates from marginal sums; credited ve-leanpcs-ood-multilinear-consistency proves the entrywise inner-product sum ∑ eqAt p w * eqAt q w = eqEval p q over E (clause (5) sum here is the list form of that known identity, included as a corollary, not claimed as new); leanvm-eqkernel-support-boolean-rigidity characterizes when multilinearEval is multiplicative on pointwise products of tables (Boolean points only) but does not compute the pointwise product of two eq tables or its evaluation at arbitrary points. The weighted-kernel form of the Hadamard product, its factored third-point evaluation, and the Frobenius-square and constant-complement degenerates are not stated in any merged record found.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Verifier/Multilinear.lean",
+      "relationship": "Pinned specification transcribed: eqKernel, foldPairs, multilinearEval, eqEval definitions."
+    },
+    {
+      "reference": "research/submissions/leanvm-multilinear-inplace-refinement.json",
+      "relationship": "Credited core-only precedent for transcribing the same definitions over any commutative ring (Lean.Grind.CommRing); different result (Rust loop refinement)."
+    },
+    {
+      "reference": "research/submissions/leanvm-eqeval-tensor-factorization.json",
+      "relationship": "Credited Kronecker/concatenation factorization of eqKernel; orthogonal to the pointwise product over two points."
+    },
+    {
+      "reference": "research/submissions/ve-leanpcs-ood-multilinear-consistency.json",
+      "relationship": "Credited inner-product identity ∑ eqAt p w * eqAt q w = eqEval p q; clause (5) sum is its list-form corollary."
+    },
+    {
+      "reference": "research/submissions/leanvm-eqkernel-support-boolean-rigidity.json",
+      "relationship": "Multiplicativity of multilinearEval on pointwise table products iff Boolean point; does not compute the eq-table Hadamard product."
+    },
+    {
+      "reference": "research/submissions/leanvm-eqkernel-marginal-injectivity.json",
+      "relationship": "Coordinate marginals/injectivity of eqKernel; different property of the same table."
+    }
+  ],
+  "research_direction": "leanVM/leanPCS multilinear eq-kernel algebra: pointwise products of equality tables in product sumchecks and batched openings",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Verifier/Multilinear.lean",
+        "title": "leanVM formal Statement/Verifier/Multilinear.lean, pinned b813e679",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "relationship": "Definitions transcribed verbatim in shape, generalized from E to any commutative ring.",
+        "priority_evidence": "Pinned commit b813e6792f81be77b6b6bef8baae539a0426fe48 is the track's pinned upstream reference; definition shapes cross-checked against credited artifacts leanvm-eqeval-tensor-factorization and ve-leanpcs-ood-multilinear-consistency on 2026-12-13."
+      }
+    ],
+    "discovery_basis": "Surveyed merged eqKernel/multilinearEval records (42/56 submissions mentioning them); concatenation, marginal, support and inner-product laws are credited, but no record multiplies two eq tables pointwise. Generalized the doubling fold to weighted pairs (a,b), under which both eqKernel and its Hadamard product are instances, and read off sum/evaluation factorization plus char-2 degenerates."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-eqkernel-hadamard-product.json",
+    "reproduce": "Use the track-pinned tools: pnp check research/submissions/leanvm-eqkernel-hadamard-product.json --lean. Core Lean only, imports=[]; compiled locally with Lean 4.36.0 (elan, leanprover/lean4:v4.36.0) clean with no warnings; #print axioms EqKernelHadamard.result = [propext, Classical.choice, Quot.sound]; source 14,932 bytes; no sorry/native_decide/bv_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1F9Cf425173735E7C8A357195F371AE5cE44F609",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Target selection and novelty survey, the weighted-kernel generalization, theorem statement and Lean proof are this record's work, produced by the named model/harness under the contributor's direction. The transcribed definitions are leanEthereum's.",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    }
+  },
+  "limitations": "Abstract-algebra transcription over any commutative ring, not a proof directly over the imported Statement.Verifier.Multilinear definitions (core-only bundle, imports=[]); the identification with E = GF(2^128) is by the transcribed shapes and the char-2 hypothesis, following the credited core-only precedent. Clause (5)'s entry-sum identity is a corollary of the credited OOD inner-product result, included for completeness. Open-PR duplication cannot be fully excluded from the merged branch alone (320 open PRs at survey time); novelty grep evidence is over merged submissions/artifacts."
+}
