@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "leanSPHINCS leafOfNat/forsLeafOfNat wrap exactly modulo 1024: residue value, identity below 1024, 1024-periodic, surjective",
+  "claim": "Over leanVM@b813e6792f81be77b6b6bef8baae539a0426fe48 (Statement.LeanSphincs), for every v : Nat: (1) (leafOfNat v).val = v % 1024, since the top hypertree layer has height layerHeight topLayer = 10; (2) (forsLeafOfNat v).val = v % 1024, since forsTreeHeight = 10; (3) the two readings agree in value; (4) leafOfNat (v + 1024) = leafOfNat v and forsLeafOfNat (v + 1024) = forsLeafOfNat v; (5) if v < 1024 both readings return v unchanged; and (6) every TreeLeafIndex i satisfies leafOfNat i.val = i and every ForsLeafIndex i satisfies forsLeafOfNat i.val = i.",
+  "novelty": "Checked 2026-12-14: 'leafOfNat' and 'forsLeafOfNat' occur in 0 merged submissions and 0 merged artifacts on the research branch (526 submissions), and GitHub open-PR search in MuncleUscles/verified-ethereum returns 0 open PRs for each name (queries: is:pr is:open leafOfNat / forsLeafOfNat, 2026-12-14). No submission slug mentions leaf-of-nat. The pinned upstream defines leafOfNat/forsLeafOfNat in formal/Statement/LeanSphincs.lean lines 135-141 as value % 2 ^ layerHeight topLayer and value % 2 ^ forsTreeHeight; this contribution packages their exact wrap specification (both moduli are 1024).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanSphincs.lean#L135-L141",
+      "relationship": "Pinned upstream definitions of leafOfNat and forsLeafOfNat being specified."
+    },
+    {
+      "reference": "research/submissions/leanvm-powers-spec.json",
+      "relationship": "Credited small-spec shape followed: one pinned function family, exact length/entry-style clauses, honest limitations."
+    }
+  ],
+  "research_direction": "Pinned leanSPHINCS conformance: leafOfNat/forsLeafOfNat exact modulo-1024 leaf-index specification.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanSphincs.lean",
+        "title": "leanVM formal Statement/LeanSphincs.lean, pinned b813e679",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "relationship": "Definitions specified directly via import Statement.LeanSphincs.",
+        "priority_evidence": "Pinned commit b813e6792f81be77b6b6bef8baae539a0426fe48 is the track's pinned LeanVM reference (Policy v7)."
+      }
+    ],
+    "discovery_basis": "Candidate survey 2026-12-14 following the small-spec method: scanned pinned Statement definitions against merged submissions/artifacts and open PRs; leafOfNat/forsLeafOfNat had 0 merged mentions and 0 open PRs, and both wrap modulo the same 1024."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-sphincs-leaf-of-nat-spec.json",
+    "reproduce": "Use the track-pinned tools: pnp check research/submissions/leanvm-sphincs-leaf-of-nat-spec.json --lean. Proof mirrored core-only locally with Lean 4.36.0 (transcribed definitions, identical proof script) clean, axioms subset of [propext, Quot.sound]; hosted preflight is the authoritative 6-checker gate for the Statement.LeanSphincs import."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1F9Cf425173735E7C8A357195F371AE5cE44F609",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Candidate selection and novelty survey, theorem statement and Lean proof produced by the named model/harness under the contributor's direction, following the small-spec method of the credited leanvm-powers-spec record. The specified definitions are leanEthereum's.",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    }
+  },
+  "limitations": "Leaf-index specification only: this result specifies how leafOfNat/forsLeafOfNat wrap a natural number into a leaf index. It does not prove that any signer/verifier consumer passes the intended value, nor anything about treeOfIndex/leafOfIndex partitioning of a hypertree index."
+}
